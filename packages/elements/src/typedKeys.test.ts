@@ -1,3 +1,6 @@
+// The keys that stay in an element's own field and the ones the page still gets. The tests pass plain objects in place
+// of keyboard events, since Node has none. The same keys in a real page are in apps/demo/e2e/pageShortcuts.e2e.ts.
+
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { isTypedInField } from './typedKeys.ts';
