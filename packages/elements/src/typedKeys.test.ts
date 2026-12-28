@@ -17,24 +17,24 @@ function press(key: string, { tag = 'TEXTAREA', root = ROOT, held = [] as string
   };
 }
 
-test('a key typed in a module\'s field stays in the module, in the chat as in the search bar', () => {
+test('a key typed in the chat or in the search bar stays there', () => {
   for (const key of ['/', 's', '?', ' ', 'ArrowLeft', 'Enter', 'Backspace']) {
     assert.equal(isTypedInField(press(key), ROOT), true, key);
     assert.equal(isTypedInField(press(key, { tag: 'INPUT' }), ROOT), true, key);
   }
 });
 
-test('Escape goes on to the document, where the panel and the popup close on it', () => {
+test('Escape reaches the page, since the panel and the popup listen for it on the document', () => {
   assert.equal(isTypedInField(press('Escape'), ROOT), false);
 });
 
-test('a site\'s shortcut with Ctrl or Cmd still reaches the page, and a character written with AltGr does not', () => {
+test('Ctrl and Cmd shortcuts reach the page, and a character typed with AltGr does not', () => {
   assert.equal(isTypedInField(press('k', { held: ['Control'] }), ROOT), false);
   assert.equal(isTypedInField(press('k', { held: ['Meta'] }), ROOT), false);
   assert.equal(isTypedInField(press('/', { held: ['Control', 'AltGraph'] }), ROOT), true);
 });
 
-test('a key pressed on a button, or in a field the page draws in the element, is the page\'s', () => {
+test('a key pressed on a button, or in a field the site adds itself, reaches the page', () => {
   assert.equal(isTypedInField(press('/', { tag: 'BUTTON' }), ROOT), false);
   assert.equal(isTypedInField(press('/', { root: PAGE }), ROOT), false);
 });
