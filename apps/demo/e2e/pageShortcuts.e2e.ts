@@ -1,7 +1,6 @@
-// The keys a visitor types in a Web Component stay in its field, on a page with shortcuts of its own. The page opens
-// its search on "/" and turns its pages with the arrows, and leaves both alone while a text field has the focus. It
-// reads that field off the event's target, as VitePress does, or off document.activeElement, as Sphinx and Nextra do.
-// Both name the element around the module's shadow root, so the page took the key and the question lost it.
+// A docs page with shortcuts of its own, next to the chat and the search bar: "/" opens its search and the left arrow
+// goes to the previous page, unless a text field has the focus. VitePress reads that from the event's target, Sphinx
+// and Nextra from document.activeElement, and both give the element instead of the field in its shadow root.
 
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
@@ -40,7 +39,7 @@ async function openDocs(page: Page, field: string, content: string) {
 
 for (const [name, field] of Object.entries(READINGS)) {
   for (const [element, role] of Object.entries(FIELDS)) {
-    test(`a page that reads the field off ${name} takes no key typed in the ${element} element`, async ({ page }) => {
+    test(`keys typed in the ${element} do not reach a page that reads ${name}`, async ({ page }) => {
       await openDocs(page, field, `<aiconnect-${element}></aiconnect-${element}>`);
       const question = page.locator(`aiconnect-${element}`).getByRole(role);
       await question.click();
@@ -54,7 +53,7 @@ for (const [name, field] of Object.entries(READINGS)) {
   }
 }
 
-test('the page keeps its own shortcuts: Ctrl+K from the question, and "/" from the page', async ({ page }) => {
+test('the page still gets Ctrl+K from the question, and "/" outside it', async ({ page }) => {
   await openDocs(page, 'event.target', '<aiconnect-chat></aiconnect-chat>');
   const search = page.locator('#search');
   await page.locator('aiconnect-chat').getByRole('textbox').click();
